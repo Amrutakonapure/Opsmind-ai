@@ -1,9 +1,25 @@
-from sentence_transformers import SentenceTransformer
 
+from sentence_transformers import SentenceTransformer
+from threading import Lock
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
-model = SentenceTransformer(MODEL_NAME)
+model = None
+model_lock = Lock()
+
+
+def get_model():
+    global model
+
+    if model is None:
+        with model_lock:
+            if model is None:
+                model = SentenceTransformer(
+                    MODEL_NAME,
+                    device="cpu"
+                )
+
+    return model
 
 
 def generate_embedding(text: str) -> list[float]:
@@ -14,7 +30,7 @@ def generate_embedding(text: str) -> list[float]:
     if not text or not text.strip():
         raise ValueError("Cannot generate embedding for empty text.")
 
-    embedding = model.encode(
+    embedding = get_model().encode(
         text,
         normalize_embeddings=True
     )
