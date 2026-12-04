@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search, Plus, X } from "lucide-react";
 
-import "../Dashboard.css";
+import "../dashboard.css";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";

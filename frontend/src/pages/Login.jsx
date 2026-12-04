@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShieldCheck, AlertTriangle } from "lucide-react";
 
-import "../Dashboard.css";
+import "../dashboard.css";
 import api from "../services/api";
 
 function Login() {

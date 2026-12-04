@@ -3,7 +3,7 @@ import { Brain, Send, Loader2, FileText, AlertCircle } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import "../Dashboard.css";
+import "../dashboard.css";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import api from "../services/api";

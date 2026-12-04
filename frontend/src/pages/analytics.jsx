@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import { BarChart3, AlertTriangle, Activity } from "lucide-react";
 
-import "../Dashboard.css";
+import "../dashboard.css";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import api from "../services/api";
