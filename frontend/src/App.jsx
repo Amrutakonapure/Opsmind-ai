@@ -4,7 +4,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Incidents from "./pages/Incidents";
 import IncidentDetails from "./pages/IncidentDetails";
-import Services from "./pages/Services";
+import Services from "./pages/services";
 import AIAnalysis from "./pages/AIAnalysis";
 import AIAssistant from "./pages/AIAssistant";
 import Analytics from "./pages/analytics";
