@@ -7,7 +7,7 @@ import IncidentDetails from "./pages/IncidentDetails";
 import Services from "./pages/Services";
 import AIAnalysis from "./pages/AIAnalysis";
 import AIAssistant from "./pages/AIAssistant";
-import Analytics from "./pages/Analytics";
+import Analytics from "./pages/analytics";
 
 
 function ProtectedRoute({ children }) {
