@@ -1,6 +1,9 @@
+
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -12,21 +15,26 @@ class Settings(BaseSettings):
     groq_api_key: str
     llm_model: str = "openai/gpt-oss-120b"
 
-    class Config:
-        env_file = ".env"
-
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore"
+    )
 
 
 settings = Settings()
 
+database_url = settings.database_url
+
+if os.getenv("RENDER") and "localhost" in database_url:
+    raise RuntimeError(
+        "Production DATABASE_URL must not point to localhost."
+    )
 
 engine = create_engine(
-    settings.database_url,
-    echo=True
+    database_url,
+    echo=False,
+    pool_pre_ping=True
 )
-
 
 SessionLocal = sessionmaker(
     bind=engine,
@@ -41,7 +49,6 @@ class Base(DeclarativeBase):
 
 def get_db():
     db = SessionLocal()
-
     try:
         yield db
     finally:
